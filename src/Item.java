@@ -11,7 +11,7 @@ public class Item extends LibraryItem implements Borrowable{
     public void borrowItem(String userId) {
         try {
             if (isAvailable()) {
-                System.out.println("Book is Available");
+                System.out.println("Book is Borrowed by a user");
                 setAvailable(false);
             } else {
                 throw new BookNotAvailableException();
@@ -26,7 +26,8 @@ public class Item extends LibraryItem implements Borrowable{
     public void returnItem(String userId) {
         try {
             if (userId == "1") {
-                System.out.println("Book Returned by user " + userId);
+                System.out.println("Book is Returned by user " + userId);
+                setAvailable(true);
             } else {
                 throw new InvalidReturnException();
             }
@@ -36,4 +37,8 @@ public class Item extends LibraryItem implements Borrowable{
         }
     }
 
+    @Override
+    public String toString() {
+        return "Id: "+getId()+" title: "+getTitle()+" author: "+author;
+    }
 }
